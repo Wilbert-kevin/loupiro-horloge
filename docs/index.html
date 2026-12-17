@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loupiro Horloge · Windows</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#faf7ff;background:radial-gradient(ellipse at 75% 30%,#492b82,transparent 58%),linear-gradient(145deg,#191333,#09071a);font:18px/1.6 system-ui;min-height:100vh;display:grid;place-items:center}
+main{width:min(90%,1050px);display:flex;align-items:center;justify-content:space-between;gap:40px;padding:60px 0}article{max-width:475px}h1{font-size:clamp(54px,8vw,100px);line-height:1;letter-spacing:-.06em;margin:24px 0}span{color:#d1afff}small{color:#ffdc9b;letter-spacing:.1em}a{display:inline-block;background:#ece0ff;color:#261345;border-radius:16px;padding:12px 24px;text-decoration:none;font-weight:bold}aside{width:min(100%,395px);text-align:center}section{border:1px solid #ffffff55;background:#ffffff12;border-radius:35px;padding:24px 8px;box-shadow:0 12px 60px #08032066}time{display:block;font:bold clamp(64px,9vw,100px)/1.2 system-ui;letter-spacing:-.05em}i{font:94px/1 system-ui;display:block;position:relative;top:10px}p{color:#e2daee}#action{color:#ffdc9b;margin-top:12px}footer{margin-top:24px;font-size:15px;color:#cebfdf}@media(max-width:820px){main{flex-direction:column;text-align:center;padding:35px 0;gap:12px}}
+</style>
+<main><article><small>WINDOWS 10 &amp; 11 · BÊTA 0.2</small><h1>Loupiro<br><span>Horloge</span></h1>
+<p>Un petit écureuil sur ton bureau. Loupiro se réveille, grignote une noisette, travaille et tourne les pages de son livre avant de s’endormir.</p>
+<a href="https://github.com/Wilbert-kevin/loupiro-horloge">Voir le projet sur GitHub</a>
+<footer>La version Windows sera bientôt disponible ici.</footer></article>
+<aside><i>🐿️</i><section><b>Loupiro</b><time></time><div id="jour"></div><div id="action"></div></section></aside></main>
+<script>
+function afficher(){
+ const d=new Date(),h=d.getHours();
+ document.querySelector('time').textContent=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ document.querySelector('#jour').textContent=d.toLocaleDateString('fr-FR',{dateStyle:'full'});
+ document.querySelector('#action').textContent=h<6||h>=22?'Bonne nuit !':h<12?'Réveil en douceur':h<14?'Pause noisette':h<18?'Au clavier':'Un peu de lecture';
+}
+afficher();setInterval(afficher,1000);
+</script></html>
